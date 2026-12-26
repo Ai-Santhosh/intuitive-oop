@@ -1,0 +1,57 @@
+/* The dark studio. Devices float in a black room with one soft light behind them. What you read sits on white paper. */
+:root{--night:#060607;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+body{background:var(--night)}
+.studio{position:relative;border-top:1px solid #24262b}.studio:first-child,.les+.studio{border-top:0}
+.studio>.bench{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:0;align-items:stretch}.studio>.bench.wide{grid-template-columns:minmax(0,1fr) 440px}.studio>.bench.p{grid-template-columns:minmax(0,1fr) 640px;gap:0}
+.stg{position:sticky;top:64px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:calc(100svh - 64px);padding:28px;overflow:hidden;background:var(--night);color:#fff;isolation:isolate}
+.stg::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(74% 82% at 50% 44%,#06060700 42%,var(--night) 92%),var(--grain),radial-gradient(74% 82% at 50% 42%,#7d8188 0,#666a70 20%,#46494e 38%,#27292c 58%,#101113 78%,var(--night) 94%)}
+.stg:has(.phone){padding-block:13px}.flt{position:relative;width:100%;margin-inline:auto;min-width:0}.flt::before,.flt::after{content:"";position:absolute;left:50%;transform:translateX(-50%);z-index:-1;pointer-events:none}
+.flt::before{width:160%;height:220px;top:calc(100% - 50px);background:radial-gradient(closest-side,#c9cdd488,#9a9ea652 34%,#6c70772a 64%,transparent)}
+.flt::after{width:88%;height:46px;top:calc(100% + 18px);background:radial-gradient(closest-side,#000,#000d 34%,#0007 64%,transparent)}
+.flt:has(.tv){max-width:1240px}.flt:has(.plane){max-width:640px}.flt:has(.paper){max-width:960px}.flt:has(.paper)::before,.flt:has(.paper)::after{display:none}
+.stg .paper,.stg .plane,.cbar .seg,.cbar .b2{color:var(--ink)}
+.stg :focus-visible{outline-color:#fff}.stg .paper :focus-visible,.stg .plane :focus-visible,.tablet :focus-visible,.laptop :focus-visible,.igph :focus-visible,.amzp :focus-visible{outline-color:var(--a)}
+/* light on the edges of each device */
+.phone{height:836px;box-shadow:inset 0 0 0 2px #56575c,inset 0 0 0 5px #131315,0 0 0 3px #b4b2ad,0 0 0 4px #74726e,0 -10px 90px #ffffff1f,0 46px 54px -30px #000}
+.tablet{box-shadow:inset 0 0 0 2px #56575c,0 0 0 2px #b4b2ad,0 0 0 3px #74726e,0 -10px 120px #ffffff1a,0 46px 54px -30px #000}
+.lid{box-shadow:inset 0 0 0 1.5px #6a6b70,0 0 0 1px #ffffff24,0 -10px 120px #ffffff1a}.deck0{background:linear-gradient(#cfd2d6,#979ca4 55%,#5f656d);box-shadow:0 46px 54px -30px #000}
+.set{box-shadow:0 0 0 1px #7b7d83,0 -10px 130px #ffffff1f,0 46px 54px -30px #000}
+.stg .plane{border-radius:8px;box-shadow:0 -10px 120px #ffffff1a,0 46px 54px -30px #000}
+/* the screen fills whatever the frame leaves, at the frame's own shape */
+@media(min-width:621px){.tablet .scn{height:100%}.laptop{display:flex;flex-direction:column}.laptop .lid{flex:1;min-height:0}.laptop .scn{height:100%}.phone{max-width:none}}
+/* the panel: lesson tabs, the title, then the maths */
+.side{background:#fff;min-width:0;display:flex;flex-direction:column}
+.pick0{position:sticky;top:64px;z-index:5;display:grid;grid-template-columns:repeat(2,1fr);background:#fff}.pick0 a{padding:12px 24px 11px;font-size:15px;font-weight:600;line-height:1.25;color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}.pick0 a:nth-child(odd){border-right:1px solid var(--line)}.pick0 a:hover{color:var(--ink);background:var(--pale)}.pick0 a[aria-current]{color:#fff;background:var(--a);border-color:var(--a)}.pick0 a:focus-visible{outline-offset:-4px}.pick0 a[aria-current]:focus-visible{outline-color:#fff}
+.sh{padding:24px 26px 0;display:grid;gap:8px}.sh h1,.sh h2{font-size:30px;line-height:1.1;letter-spacing:-.035em;font-weight:700}.sh>p{font-size:16.5px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.sh .is{grid-template-columns:minmax(0,1fr);gap:0;margin:8px 0 0;padding:4px 18px;border:0;border-radius:4px;background:#eef1ff}.sh .is>div{padding:11px 0}.sh .is>div+div{border-top:1px solid #cdd5fb}.sh .is dt{font-size:15.5px}.sh .is dd{font-size:15.5px;line-height:1.45}
+.bench.p .sh .is{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:14px 18px 16px}.bench.p .sh .is>div{padding:0;border:0}
+.side .work,.bench.p>.side>.work{background:none;border-radius:0;padding:24px 26px 44px;gap:20px}
+.work .viz{max-width:520px}.work .n.r{padding-inline:7px}
+/* sections with no device sit in the same room */
+.sec,.sec.pale{background:var(--grain),radial-gradient(80% 60% at 50% 45%,#1f2023,var(--night) 100%) var(--night);color:#fff;padding:76px 0 80px;border-top:1px solid #24262b}
+.sec .hd p,.sec .say,.sec .uses p{color:#d3d6db}.sec :focus-visible{outline-color:#fff}
+.sheet0,.sec .quiz,.sec .split>div:nth-child(2),.sec .grp{color:var(--ink)}.sec .split>div:nth-child(2),.sec .grp{background:#fff;border-radius:6px;padding:26px}.sec .split>div:nth-child(2) :focus-visible,.sec .grp :focus-visible,.quiz :focus-visible{outline-color:var(--a)}
+.sec .split>div:first-child>.eq small,.sec .split>div:first-child .f small{color:#c3c7cd}.sec .split>div:first-child :is(input,select,textarea){color:var(--ink)}.sec .split>div:first-child .a{color:var(--a)}.sec .split>div:first-child .b{color:var(--b)}
+.sec .split>div:first-child>.lk,.sec .split>div:first-child .b2{color:#fff}.sec .split>div:first-child .b2{box-shadow:inset 0 0 0 1.5px #fff}.sec .split>div:first-child .b2:hover{background:#ffffff1c}
+.next{border-color:#3a3d43;color:#d3d6db}.next a{color:#fff}.foot{background:#000;border-top:1px solid #24262b}
+.b1{background:var(--a)}.b1:hover{background:#1735d6}
+@media(min-width:981px){.les{display:none}}
+@media(max-width:1240px){.studio>.bench,.studio>.bench.wide{grid-template-columns:minmax(0,1fr) 420px}.studio>.bench.p{grid-template-columns:minmax(0,1fr) 520px}.stg{padding:22px}.bench.p .sh .is{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 18px}.bench.p .sh .is>div{padding:11px 0}.bench.p .sh .is>div+div{border-top:1px solid #cdd5fb}}
+@media(max-width:980px){.les{position:sticky;top:64px;z-index:6}.pick0{display:none}
+ .studio>.bench,.studio>.bench.wide,.studio>.bench.p{display:flex;flex-direction:column}.side{display:contents}.sh{order:1;background:#fff;padding:26px 28px 24px}.stg{order:2;position:relative;top:0;min-height:0;padding:44px 28px 64px;align-self:stretch}.side>.work,.bench.p>.side>.work{order:3;background:#fff;padding:26px 28px 40px}.sh .is,.bench.p .sh .is{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:14px 18px}.sh .is>div,.bench.p .sh .is>div{padding:0;border:0!important}}
+@media(max-width:620px){.sh{padding:22px 16px 20px}.sh h1,.sh h2{font-size:27px}.sh .is,.bench.p .sh .is{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 16px}.sh .is>div,.bench.p .sh .is>div{padding:10px 0}.sh .is>div+div,.bench.p .sh .is>div+div{border-top:1px solid #cdd5fb!important}.stg{padding:16px 12px 20px}.flt::before,.flt::after{display:none}.side>.work,.bench.p>.side>.work{padding:22px 16px 34px}.sec,.sec.pale{padding:50px 0 54px}.sec .split>div:nth-child(2),.sec .grp{padding:18px 16px}.phone{height:auto}}
+
+/* television with an upright remote */
+.tv{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:34px;align-items:center}.has .tv{display:block}
+.rem{flex-direction:column;gap:15px;width:88px;margin:0;padding:17px 0 20px;border-radius:32px;background:linear-gradient(100deg,#38393d,#1b1c1e 40%,#121314);box-shadow:inset 0 0 0 1px #7d7f86,0 0 60px #ffffff14,0 40px 60px -14px #000}
+.rem .pw{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#2c2d31;box-shadow:inset 0 1px #53545a}.rem .hm{width:40px;height:40px;border-radius:50%;background:#2c2d31;box-shadow:inset 0 1px #53545a,0 2px 4px #0007}.rem .hm .ic{font-size:18px}.rem img{width:58px;padding:7px 7px;border-radius:6px;background:#fff}
+.pad{position:relative;width:76px;height:76px;border-radius:50%;background:#1f2023;box-shadow:inset 0 0 0 1px #45464c}.rem .pad button{position:absolute;width:26px;height:26px;border-radius:50%}.rem .pad button .ic{font-size:15px}.pad .u{left:25px;top:0}.pad .d{left:25px;bottom:0}.pad .l{left:0;top:25px}.pad .r{right:0;top:25px}.rem .pad .ok{left:23px;top:23px;width:30px;height:30px;margin:0;background:#3b3c41;color:#fff;box-shadow:inset 0 1px #62636a;font-size:11.5px}.rem .pad .ok:hover{background:#4c4e55}.rem button:active{transform:scale(.93)}
+@media(max-width:980px){.tv{grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px}.set{width:100%}.rem{flex-direction:row;width:auto;padding:12px 22px;gap:20px;border-radius:52px}}
+
+/* the facts sit under the maths, so the sum is beside the device from the start */
+.side>.facts{order:4;padding-top:0;padding-bottom:34px}.side:has(>.facts)>.work{padding-bottom:20px!important}.sh.facts .is{margin:0}
+@media(max-width:980px){.side>.facts{padding:0 28px 40px}}@media(max-width:620px){.side>.facts{padding:0 16px 34px}}
+
+/* lesson tabs above the device on tablets and phones */
+@media(max-width:980px){.les{display:flex;gap:24px;padding:0 24px;overflow-x:auto;scrollbar-width:none}.les a{flex:none}}
+@media(max-width:620px){.les{gap:22px;padding:0 16px}}

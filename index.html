@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Intuitive OOP in Python</title>
+<meta name="description" content="Object-oriented programming you can touch: classes, objects, attributes, methods, constructors, inheritance, polymorphism, encapsulation and abstraction inside Instagram, Amazon, Netflix, Uber and a bank app.">
+<link rel="icon" href="assets/logos/io.svg">
+<script>
+/* ask again for a style or picture of ours that did not arrive */
+function again(e,k){const n=+(e.dataset.try||0)+1;if(n<5){e.dataset.try=n;setTimeout(()=>e[k]=e[k].split('#')[0].replace(/[?&]try=\d/,'')+(e[k].includes('?')?'&':'?')+'try='+n,200*n)}}
+addEventListener('error',e=>{if(e.target.tagName==='IMG'&&e.target.src.startsWith(location.origin+'/')&&e.target.src.includes('/assets/'))again(e.target,'src')},true);
+</script>
+<link rel="stylesheet" href="css/fonts.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/core.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/device.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/studio.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/insta.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/amazon.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/netflix.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/uber.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/bank.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/live.css?v=1" onerror="again(this,'href')">
+<link rel="stylesheet" href="css/home.css?v=1" onerror="again(this,'href')">
+</head>
+<body>
+<a class="skip" href="#view">Skip to the lesson</a>
+<header class="top"><a class="brand" href="#home">Intuitive OOP</a><nav id="nav" aria-label="Apps"></nav></header>
+<main id="view" tabindex="-1"></main>
+<footer class="foot"><div class="wrap"><p>A teaching project. Not made by, connected to or endorsed by Instagram, Amazon, Netflix, Uber, Axis Bank or anyone pictured. Accounts, prices, balances, captions, series and games are made up. The Python is real, and the Run buttons run it in your browser.</p><p><a href="credits.html">Credits and licences</a></p></div></footer>
+<script>
+/* The files load one after another, and again if one does not arrive. A small local server can drop a file when many are asked for at once. */
+const get=(src,n=1)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();n<6?setTimeout(()=>get(src,n+1).then(ok,no),150*n):no()};document.head.append(s)});
+(async()=>{for(const f of 'icons vehicles ui python device insta class attributes methods amazon netflix uber bank practice home'.split(' '))await get(`js/${f}.js?v=1`);B.start()})().catch(()=>document.getElementById('view').innerHTML='<div class="wrap" style="padding:60px 0"><h1>The page did not load fully</h1><p>Reload to try again.</p></div>');
+</script>
+</body>
+</html>
